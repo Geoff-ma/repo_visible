@@ -1,0 +1,19 @@
+# Build outputs / test artifacts
+node_modules/
+out/
+out-test/
+*.vsix
+*.log
+test-run.txt
+package-run.txt
+
+# Local IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated demo source repositories (rebuild with: node scripts/create-demo.mjs)
+demo/workspace/
+demo/origin.git/
+# Generated preview HTML harnesses (screenshots are kept for README/chat previews)
+demo/preview/*.html

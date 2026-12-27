@@ -1,0 +1,27 @@
+# Source, tests, docs and local-only artifacts are not part of the extension package.
+.vscode/**
+.vscode-test/**
+.git/**
+.gitignore
+src/**
+test/**
+out-test/**
+test-run.txt
+*.txt
+core-test.*
+status-test.*
+scripts/**
+demo/**
+tsconfig.json
+tsconfig.test.json
+package-lock.json
+*.vsix
+**/*.map
+**/*.ts
+*.md
+!README.md
+node_modules/@types/**
+node_modules/@vscode/**
+node_modules/typescript/**
+node_modules/.bin/**
+node_modules/.package-lock.json

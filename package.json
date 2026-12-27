@@ -1,0 +1,190 @@
+{
+  "name": "repo-workspace",
+  "displayName": "Repo Workspace",
+  "description": "Visual workbench for Google Android repo workspaces: init, sync, upload, status, start and per-repository Git status.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization"
+  ],
+  "keywords": [
+    "repo",
+    "android",
+    "aosp",
+    "git",
+    "git-repo",
+    "manifest"
+  ],
+  "activationEvents": [
+    "workspaceContains:.repo/manifest.xml",
+    "workspaceContains:.repo",
+    "onView:repoWorkspace.projects",
+    "onCommand:repoWorkspace.openDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "repoWorkspace",
+          "title": "Repo Workspace",
+          "icon": "media/repo-workspace.svg"
+        }
+      ]
+    },
+    "views": {
+      "repoWorkspace": [
+        {
+          "id": "repoWorkspace.projects",
+          "name": "工作区项目",
+          "contextualTitle": "Repo Workspace"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "repoWorkspace.projects",
+        "contents": "没有找到 repo 工作区。\n请用 VS Code 打开包含 `.repo/` 的工作区根目录，然后打开仪表盘。\n[打开仪表盘](command:repoWorkspace.openDashboard)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "repoWorkspace.openDashboard",
+        "title": "Repo Workspace: 打开仪表盘",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "repoWorkspace.refresh",
+        "title": "Repo Workspace: 刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "repoWorkspace.revealProject",
+        "title": "Repo Workspace: 打开项目"
+      },
+      {
+        "command": "repoWorkspace.openTerminal",
+        "title": "Repo Workspace: 在 Git Bash 终端中打开项目",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "repoWorkspace.copyProjectPath",
+        "title": "Repo Workspace: 复制项目路径"
+      },
+      {
+        "command": "repoWorkspace.setBashPath",
+        "title": "Repo Workspace: 设置 Git Bash 路径"
+      },
+      {
+        "command": "repoWorkspace.chooseWorkspace",
+        "title": "Repo Workspace: 选择 Repo 工作区根目录"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "repoWorkspace.openDashboard",
+          "when": "view == repoWorkspace.projects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "repoWorkspace.refresh",
+          "when": "view == repoWorkspace.projects",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "repoWorkspace.revealProject",
+          "when": "view == repoWorkspace.projects && viewItem == repoProject",
+          "group": "inline@1"
+        },
+        {
+          "command": "repoWorkspace.openTerminal",
+          "when": "view == repoWorkspace.projects && viewItem == repoProject",
+          "group": "inline@2"
+        },
+        {
+          "command": "repoWorkspace.copyProjectPath",
+          "when": "view == repoWorkspace.projects && viewItem == repoProject",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "repoWorkspace.revealProject",
+          "when": "false"
+        },
+        {
+          "command": "repoWorkspace.openTerminal",
+          "when": "false"
+        },
+        {
+          "command": "repoWorkspace.copyProjectPath",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Repo Workspace",
+      "properties": {
+        "repoWorkspace.gitBashPath": {
+          "type": "string",
+          "default": "",
+          "description": "Git Bash 的 bash.exe 路径；留空则自动从 Git for Windows 探测。",
+          "scope": "window"
+        },
+        "repoWorkspace.repoCommand": {
+          "type": "string",
+          "default": "repo",
+          "description": "repo 命令前缀，默认 repo；可填 Git Bash 中可执行的路径。仅在点击运行时，由 Git Bash 在登录环境执行。",
+          "scope": "window"
+        },
+        "repoWorkspace.gitPath": {
+          "type": "string",
+          "default": "git",
+          "description": "用于查询项目状态的 git 可执行文件路径。",
+          "scope": "window"
+        },
+        "repoWorkspace.maxConcurrency": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 32,
+          "description": "同时查询多少个项目的 Git 状态。",
+          "scope": "window"
+        },
+        "repoWorkspace.statusTimeoutSeconds": {
+          "type": "number",
+          "default": 20,
+          "minimum": 5,
+          "maximum": 120,
+          "description": "单个项目的 Git 状态查询超时时间（秒）。",
+          "scope": "window"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p tsconfig.test.json && node --test out-test/test/*.test.js",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.0",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.9.3"
+  }
+}
